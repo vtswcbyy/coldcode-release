@@ -38,11 +38,11 @@ Use the official commercial installer for your platform:
 
 - **macOS / Linux**:
   ```bash
-  curl -fsSL https://get.coldcode.dev/install.sh | sh
+  curl -fsSL https://coldcode.bytetone.com/install.sh | bash
   ```
 - **Windows (PowerShell)**:
   ```powershell
-  irm https://get.coldcode.dev/install.ps1 | iex
+  irm https://coldcode.bytetone.com/install.ps1 | iex
   ```
 
 Verify your installation:

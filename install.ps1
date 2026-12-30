@@ -1,7 +1,7 @@
 ﻿# ColdCode One-Line Installer for Windows (PowerShell)
 #
 # Usage:
-#   irm https://raw.githubusercontent.com/vtswcbyy/coldcode-release/main/install.ps1 | iex
+#   irm https://coldcode.bytetone.com/install.ps1 | iex
 #
 # Environment variables / Parameters:
 #   COLDCODE_VERSION - Specific release version (e.g. "v1.0.0" or "latest", default: "latest")

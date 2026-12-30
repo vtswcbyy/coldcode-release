@@ -2,7 +2,7 @@
 # ColdCode One-Line Installer for Unix (Linux & macOS)
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/vtswcbyy/coldcode-release/main/install.sh | bash
+#   curl -fsSL https://coldcode.bytetone.com/install.sh | bash
 #
 # Environment variables:
 #   COLDCODE_VERSION   - Specific version to install (e.g. "v1.0.0" or "latest", default: "latest")
