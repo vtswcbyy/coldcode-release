@@ -57,10 +57,14 @@ Initialize ColdCode scaffolding in a new or existing repository:
 coldcode init
 ```
 
-### Step 3: Autonomous Cruise Delivery
-1. Discuss requirements with your AI agent and draft a structured issue under `.coldcode/issues/active/`.
-2. Dispatch the issue inside its isolated worktree sandbox (or run `coldcode cruise --once` for headless execution).
-3. Verify and deliver atomically with `coldcode ship`.
+### Step 3: Start Cruise & Deliver via Normal AI Chat
+1. **Start continuous cruise**: Open a terminal in your repository root to keep the cruise watcher running:
+   ```bash
+   coldcode cruise -w
+   ```
+2. **Chat with your AI as usual and let it create issues automatically** (no manual files or directory paths needed):
+   - **Align first (`Draft` issue)**: Simply tell your AI *"create a draft issue first"*. The AI prepares a `Draft` spec for your review without triggering execution; once approved, ask the AI to mark it ready, or run `coldcode issue set ready 1 2 3` in your terminal (also supports full IDs like `26120001 26120002 26120003` or range selectors like `1..`) to release drafts to the cruise runner.
+   - **Ready to build (`Ready` issue)**: Tell your AI *"create a ready issue"*. `coldcode cruise -w` automatically picks it up in the background and completes sandboxed coding, real test verification, archiving, and an atomic Git commit end-to-end.
 
 ---
 
@@ -136,9 +140,9 @@ flowchart LR
     E --> F["Archived Issue<br/>& Atomic Commit"]
 ```
 
-- Run a single issue: `coldcode cruise --once`
-- Continuous background watch: `coldcode cruise --watch`
-- Watch with desktop notifications: `coldcode cruise --watch --notify`
+- Continuous background watch (recommended): `coldcode cruise -w` (shorthand for `coldcode cruise --watch`)
+- Watch with desktop notifications: `coldcode cruise -w --notify`
+- Run a single issue and exit: `coldcode cruise --once`
 
 ### Anti-Corruption Engine (`coldcode audit`)
 - Full repository scan: `coldcode audit`

@@ -52,10 +52,14 @@ coldcode --version
 coldcode init
 ```
 
-### Step 3：巡航交付
-1. 与 AI 探讨需求并在 `.coldcode/issues/active/` 创建标准工单；
-2. 派单至独立 worktree 沙盒执行（或运行 `coldcode cruise --once` 启动无头自动巡航）；
-3. 通过 `coldcode ship` 自动完成检查、归档与原子 Git Commit。
+### Step 3：开启巡航，像平时一样跟 AI 对话交付
+1. **启动常驻巡航**：在项目根目录开一个终端运行以下命令，让巡航器持续待命：
+   ```bash
+   coldcode cruise -w
+   ```
+2. **正常与 AI 聊天，按需让 AI 自动建单**（全程无需手动创建文件或关心工单目录）：
+   - **想先对齐再动手（草稿工单）**：直接告诉 AI“先帮我生成草稿工单”。AI 会把需求整理为 `Draft` 草案供你确认，此时巡航不会动工；确认无误后，可让 AI 转为待执行，或直接在终端运行 `coldcode issue set ready 1 2 3`（也支持完整编号 `26120001 26120002 26120003` 或范围 `1..`）批量放行给巡航执行。
+   - **需求已明确（待执行工单）**：直接告诉 AI“生成待执行工单（Ready）”。后台的 `coldcode cruise -w` 会自动接单，在独立沙盒中完成编码、真实测试取证、质量检查、工单归档与原子 Git Commit，全程无需人工盯守。
 
 ---
 
@@ -131,9 +135,9 @@ flowchart LR
     E --> F["已归档工单<br/>与原子 Git Commit"]
 ```
 
-- 执行队列首单后退出：`coldcode cruise --once`
-- 持续后台挂起监听：`coldcode cruise --watch`
-- 开启桌面通知提醒：`coldcode cruise --watch --notify`
+- 持续后台挂起监听（推荐）：`coldcode cruise -w`（等价于 `coldcode cruise --watch`）
+- 开启桌面通知提醒：`coldcode cruise -w --notify`
+- 仅执行队列首单后退出：`coldcode cruise --once`
 
 ### 架构防腐体检 (`coldcode audit`)
 - 全量体检：`coldcode audit`
