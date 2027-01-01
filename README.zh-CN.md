@@ -61,6 +61,14 @@ coldcode init
    - **想先对齐再动手（草稿工单）**：直接告诉 AI“先帮我生成草稿工单”。AI 会把需求整理为 `Draft` 草案供你确认，此时巡航不会动工；确认无误后，可让 AI 转为待执行，或直接在终端运行 `coldcode issue set ready 1 2 3`（也支持完整编号 `26120001 26120002 26120003` 或范围 `1..`）批量放行给巡航执行。
    - **需求已明确（待执行工单）**：直接告诉 AI“生成待执行工单（Ready）”。后台的 `coldcode cruise -w` 会自动接单，在独立沙盒中完成编码、真实测试取证、质量检查、工单归档与原子 Git Commit，全程无需人工盯守。
 
+> **特色能力（可选）：规划与施工解耦，自定义后台施工模型**  
+> 默认无需配置，巡航会自动跟随当前宿主与默认模型。如果你想“前台用强模型聊需求，后台指定专属/高性价比模型干活”，可按项目随时配置：
+> ```bash
+> coldcode config set cruise.runner antigravity           # 切换施工宿主: antigravity(agy) | claude | codex
+> coldcode config set cruise.model gemini-helium-medium   # 指定后台施工模型（设为 "" 恢复默认）
+> coldcode config show                                    # 查看当前项目生效配置
+> ```
+
 ---
 
 ## 已验证 4 宿主支持矩阵
