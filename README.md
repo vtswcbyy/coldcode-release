@@ -66,6 +66,14 @@ coldcode init
    - **Align first (`Draft` issue)**: Simply tell your AI *"create a draft issue first"*. The AI prepares a `Draft` spec for your review without triggering execution; once approved, ask the AI to mark it ready, or run `coldcode issue set ready 1 2 3` in your terminal (also supports full IDs like `26120001 26120002 26120003` or range selectors like `1..`) to release drafts to the cruise runner.
    - **Ready to build (`Ready` issue)**: Tell your AI *"create a ready issue"*. `coldcode cruise -w` automatically picks it up in the background and completes sandboxed coding, real test verification, archiving, and an atomic Git commit end-to-end.
 
+> **Highlight (Optional): Decouple Planning & Execution Models**  
+> Zero config required by default—cruise follows your active host and its default model. To plan with a top-tier reasoning model in chat while delegating background coding to a dedicated or cost-effective runner/model, configure per project anytime:
+> ```bash
+> coldcode config set cruise.runner antigravity           # Runner: antigravity(agy) | claude | codex
+> coldcode config set cruise.model gemini-helium-medium   # Execution model (set "" to reset to default)
+> coldcode config show                                    # Inspect effective project config
+> ```
+
 ---
 
 ## Verified 4-Host Support Matrix
